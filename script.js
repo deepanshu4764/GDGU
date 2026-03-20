@@ -2,11 +2,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const dynamicContent = document.getElementById("dynamic-content");
   const navLinks = document.querySelectorAll(".nav-links a");
   const logo = document.querySelector(".logo");
+  const BRAND = {
+    hubName: "GD Goenka Hub",
+    universityName: "GD Goenka University",
+    botName: "GoenkaBot",
+    resourcesUrl:
+      "https://www.gdgoenkauniversity.com/resources/open-access-e-resources",
+    handbookUrl:
+      "https://www.gdgoenkauniversity.com/siteassets/images/pdf_file/Student-Handbook-2025-2026.pdf",
+    campusLifeUrl: "https://www.gdgoenkauniversity.com/on-campus/",
+    eventsUrl:
+      "https://www.gdgoenkauniversity.com/on-campus/campus-life/events-celebrations/",
+    entrepreneurshipUrl:
+      "https://www.gdgoenkauniversity.com/on-campus/clubs/entrepreneurship-club/",
+    wellbeingUrl: "https://www.gdgoenkauniversity.com/wellbeing/",
+    contactUrl: "https://www.gdgoenkauniversity.com/contact-us/",
+    applyUrl: "https://applications.gdgoenkauniversity.com/",
+  };
 
   // Data for branches and subjects
   const branches = {
     "cse-ai": {
-      name: "CSE-AI",
+      name: "CSE (AI & ML)",
       icon: "fas fa-brain",
       years: {
         1: {
@@ -147,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     },
     "ece-ai": {
-      name: "ECE-AI",
+      name: "AI & Data Science",
       icon: "fas fa-microchip",
       years: {
         1: {
@@ -287,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     },
     it: {
-      name: "IT",
+      name: "Cyber Security",
       icon: "fas fa-globe",
       years: {
         1: {
@@ -359,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     },
     aiml: {
-      name: "AIML",
+      name: "Quantum Computing",
       icon: "fas fa-robot",
       years: {
         1: {
@@ -431,7 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     },
     mae: {
-      name: "MAE",
+      name: "Civil Engineering",
       icon: "fas fa-cogs",
       years: {
         1: {
@@ -504,7 +521,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     },
     dmam: {
-      name: "DMAM",
+      name: "Mechanical Engineering",
       icon: "fas fa-chart-line",
       years: {
         1: {
@@ -591,7 +608,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     },
     mac: {
-      name: "MAC",
+      name: "Applied Sciences",
       icon: "fas fa-industry",
       years: {
         1: {
@@ -660,71 +677,52 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   };
   const holidays = {
-    2023: {
-      January: ["14-Makar Sankranti", "26-Republic Day"],
-      March: ["8-Holi"],
-      August: ["15-Independence Day"],
-      October: ["2-Gandhi Jayanti", "24-Dussehra"],
-      November: ["12-Diwali"],
-    },
-    2024: {
-      January: ["26-Republic Day"],
-      March: ["25-Holi"],
-      August: ["15-Independence Day"],
-      October: ["2-Gandhi Jayanti", "12-Dussehra"],
-      November: ["1-Diwali"],
-    },
     2025: {
+      July: [
+        "21 - MBA orientation and commencement",
+        "21 - Re-registration for old UID batches",
+        "22 to 25 - New batch orientation",
+      ],
       August: [
-        "11 - Orientation Program",
-        "12 to 29 - Induction Program (UG/PG/PhD)",
-        "11 - UG Registration Starts",
-        "04 - Classes Start (pre-2024)",
-        "05 - Classes Start (PG/PhD)",
-        "12 - Classes Start (UG)",
+        "13 - Student clubs audition and demo",
+        "20 - Photography Club event",
+        "27 - Art Club event",
+      ],
+      September: [
+        "03 - Literary Club event",
+        "10 - Chess tournament and Red Ribbon Club event",
+        "17 - Drama Club event",
+        "24 - Fashion Club event",
       ],
       October: [
-        "09 to 17 - Mid Term Examination (All Programs)",
-        "Alumni Meet – Autumn",
-        "AIST-2025 & ICMEC-2025 International Conferences",
+        "01 - International Day of Older Persons activity",
+        "10 - World Food Day celebration",
       ],
-      November: [
-        "05 - Mid-Term Marks Display",
-        "20 - Diwali",
-        "Alumni Meet cum Industry/Institution Networking Meet",
-        "8th Convocation (IGDTUW)",
-      ],
-      December: [
-        "01 to 05 - End Term Internal Practical",
-        "08 to 26 - End Term Theory Exams",
-        "29 - Winter Break Begins",
-      ],
+      December: ["18 to 19 - Sustainable Futures conference"],
     },
     2026: {
       January: [
-        "12 to 19 - Even Semester Registration (All Programs)",
-        "12 - Classes Begin (All Programs)",
-        "Alumni Meet - Spring",
+        "27 to 29 - Urban horticulture workshop",
+        "Spring semester academic activities continue",
       ],
-      February: ["05 to 07 - Techno-Cultural Fest (TARANGANA and INNERVE)"],
+      February: [
+        "19 to 20 - Recent Advances in Agriculture conference",
+        "26 - Management Fest for students",
+      ],
       March: [
-        "06 to 13 - Mid Term Exams (All Programs)",
-        "13 to 14 - IGNITE (Sports Meet)",
-        "Industry Academia Connect (One Week)",
-        "27 - Mid Term Marks Display",
+        "10 - Kisan Mela",
+        "18 to 20 - Acceleron 2026 annual fest",
+        "23 to 27 - Alumni Talk Series",
       ],
-      April: ["20 to 01 May - End Term Practical Exams (During Lab Timings)"],
-      May: ["04 to 22 - End Term Theory Exams", "25 - Summer Break Starts"],
-      June: [
-        "Faculty Summer Vacation Starts (from 01, 08 or 15 June based on approval)",
+      April: [
+        "10 to 11 - International Conference on AI and Law",
+        "14 to 15 - Ideathon interdisciplinary project",
+        "16 to 17 - Transcend farewell",
       ],
-      July: [
-        "Summer Internships / Workshops Continue",
-        "Results of Even Sem to be Declared by Early July",
-      ],
+      May: ["04 - End term theory examinations begin", "22 to 23 - SRAC (R&D)"],
+      June: ["19 - International Yoga Day celebration"],
     },
   };
-
   const dsaQuestions = {
     easy: [
       {
@@ -839,8 +837,8 @@ function solve(input) {
     dynamicContent.innerHTML = `
         <section class="welcome-section">
             <div class="welcome-content">
-                <h1>Welcome to <br> IGDTUWHub</h1>
-                <p>The ultimate resource hub for collegians.<br>Explore notes, roadmaps, and much more!</p>
+                <h1>${BRAND.hubName}<br>for Students</h1>
+                <p>Your campus companion for ${BRAND.universityName}.<br>Explore resources, roadmaps, events, and planning tools in one place.</p>
             </div>
             <div class="cube-container">
                 <div class="cube">
@@ -855,7 +853,7 @@ function solve(input) {
         </section>
 
         <section class="branches-section section">
-            <h2>Resources by Branch</h2>
+            <h2>Resources by Program</h2>
             <div class="branches-container">
                 ${Object.keys(branches)
                   .map(
@@ -873,7 +871,7 @@ function solve(input) {
         <section class="section" id="roadmaps-section">
             <h2>Career Roadmaps</h2>
             <p style="text-align:center; color:#a0a0a0; margin-bottom:1.5rem;">
-                Scroll sideways to explore career paths. Click to view the PDF guide.
+                Scroll sideways to explore career paths. Click a card to open the guide.
             </p>
             <div class="roadmap-container">
                 ${Object.keys(roadmapData)
@@ -1015,7 +1013,7 @@ function solve(input) {
                         <div id="cgpa-result"></div>
                     </section>
 <section class="target-cgpa-section section">
-                        <h2>Advanced Target Calculator 🎯</h2>
+                        <h2>Advanced Target Calculator</h2>
                         <div class="card">
                             <p style="color:#a0a0a0; margin-bottom: 1.5rem; text-align: center;">
                                 Enter your known SGPAs below. We will calculate what you need in the remaining semesters to hit your goal.
@@ -1047,7 +1045,7 @@ function solve(input) {
                                   .map(
                                     (_, i) => `
                                     <div class="sem-input-group">
-                                        <label style="font-size: 0.8rem; color: #4b89dc;">Sem ${
+                                        <label style="font-size: 0.8rem; color: #7a1f38;">Sem ${
                                           i + 1
                                         }</label>
                                         <input type="number" class="sem-grade-input" id="sem-grade-${
@@ -1081,7 +1079,7 @@ function solve(input) {
       const horizonSem = parseInt(horizonSelect.value); // When do they want to achieve it?
 
       if (isNaN(targetCgpa) || targetCgpa < 0 || targetCgpa > 10) {
-        resultDiv.innerHTML = `<span style="color:#ffc107">Please enter a valid Target CGPA (0-10).</span>`;
+        resultDiv.innerHTML = `<span style="color:#e0b44c">Please enter a valid Target CGPA (0-10).</span>`;
         return;
       }
 
@@ -1110,11 +1108,11 @@ function solve(input) {
         const actualCgpa = currentSum / filledCount;
         let msg = "";
         if (actualCgpa >= targetCgpa) {
-          msg = `<span style="color:#198754">Congrats! You have already achieved it. Your CGPA is ${actualCgpa.toFixed(
+          msg = `<span style="color:#7a1f38">Congrats! You have already achieved it. Your CGPA is ${actualCgpa.toFixed(
             2
           )}.</span>`;
         } else {
-          msg = `<span style="color:#d63384">All semesters in this range are completed. Your final CGPA is ${actualCgpa.toFixed(
+          msg = `<span style="color:#d4a83f">All semesters in this range are completed. Your final CGPA is ${actualCgpa.toFixed(
             2
           )} (Target missed).</span>`;
         }
@@ -1131,19 +1129,19 @@ function solve(input) {
 
       if (requiredAverage > 10) {
         resultDiv.innerHTML = `
-            You need to average <span style="color:#d63384; font-weight:bold; font-size:1.4rem;">${requiredAverage.toFixed(
+            You need to average <span style="color:#d4a83f; font-weight:bold; font-size:1.4rem;">${requiredAverage.toFixed(
               2
             )}</span> 
             over the next ${emptyCount} semester(s).<br>
-            <span style="font-size: 0.9rem; color: #a0a0a0;">(This is mathematically impossible 😢. Try lowering your target or extending the horizon.)</span>`;
+            <span style="font-size: 0.9rem; color: #a0a0a0;">(This is mathematically impossible. Try lowering your target or extending the horizon.)</span>`;
       } else if (requiredAverage <= 0) {
         resultDiv.innerHTML = `
             You are already comfortably above your target!<br>
-            Even with 0 SGPA in the next ${emptyCount} semester(s), you'd hit the goal. (But keep studying! 😉)`;
+            Even with 0 SGPA in the next ${emptyCount} semester(s), you'd hit the goal. Keep studying!`;
       } else {
         resultDiv.innerHTML = `
             To reach <span style="color:white">${targetCgpa}</span> by the end of Semester ${horizonSem}:<br>
-            You need to average <span style="color:#4b89dc; font-weight:bold; font-size:1.5rem;">${requiredAverage.toFixed(
+            You need to average <span style="color:#7a1f38; font-weight:bold; font-size:1.5rem;">${requiredAverage.toFixed(
               2
             )} SGPA</span>
             in the remaining ${emptyCount} semester(s).
@@ -1153,133 +1151,53 @@ function solve(input) {
   };
 
   const renderAboutUs = (addToHistory = true) => {
-    // 1. History Logic
     if (addToHistory) {
       history.pushState({ page: "about" }, "", "#about");
     }
 
-    // 2. The Content
     dynamicContent.innerHTML = `
         <section class="about-us-section section">
             <h2>About This Website</h2>
             <div class="card" style="margin-bottom: 2rem;">
-                <p>IGDTUWHub is a community-driven platform designed by students for students of Indira Gandhi Delhi Technical University for Women. Our mission is to provide a centralized hub for all academic resources, making college life easier and more collaborative. Here, you can find a vast collection of notes, previous year's question papers (PYQs), and other study materials submitted and shared by your peers. We believe in the power of shared knowledge to help every student succeed. ✨</p>
-                <p>This platform also features a CGPA calculator to help you track your academic performance, fun games to take a break from studying, and a personal notes section to save your quick thoughts and ideas. We are constantly working to improve and add new features to support the IGDTUW community.</p>
+                <p>${BRAND.hubName} is a student-focused academic companion built around the pace of life at ${BRAND.universityName}. It brings program-wise resources, roadmaps, a CGPA planner, an event calendar, and personal note-taking into one place.</p>
+                <p>${BRAND.universityName} is a NAAC A+ accredited university located on Sohna Gurgaon Road, Sohna, Haryana. This version of the hub uses public university information, the student handbook, and official campus links as a clean starting point for a GD Goenka-specific experience.</p>
             </div>
-            
-            <h2>Meet Our Team Members</h2>
+
+            <h2>What You Can Use</h2>
             <div class="profiles-container">
                 <div class="profile-card">
-                    <img src="https://res.cloudinary.com/dafpfjkjb/image/upload/WhatsApp_Image_2025-09-25_at_19_35_13_dc8c4c19-photoaidcom-cropped_v6qffi.png" alt="Manvi Sinha" style="width: 100px; height: 100px; margin-bottom: 0.1rem; object-fit: cover;"> 
-                    <h3>Manvi</h3>
-                    <p>Hi, I’m Manvi Sinha , a curious mind who enjoys learning, building, and designing innovative solutions. I’m passionate about Web Development, ML, AI and Designing, and love tackling challenges with creativity. I believe in growing by sharing ideas and exploring new perspectives through storytelling and collaboration.</p>
-                    <p><strong>Branch:</strong> IT (2028)</p>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/manviiiisinhhh/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/manvisinhha/" target="_blank"><i class="fab fa-instagram"></i></a>
-                    </div>
+                    <div class="profile-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Academic Support</h3>
+                    <p>Browse program-wise subjects, open resources, and placeholders for notes and past papers that can be expanded over time.</p>
                 </div>
 
                 <div class="profile-card">
-                    <img src="https://res.cloudinary.com/dafpfjkjb/image/upload/WhatsApp_Image_2025-09-25_at_19_49_34_6b47c50a-photoaidcom-cropped_txdve2.png" alt="Arni Goyal" style="width: 100px; height: 100px; margin-bottom: 0.1rem; object-fit: cover;"> 
-                    <h3>Arni</h3>
-                    <p>Hi, I’m Arni Goyal, driven by a love for learning, exploring and tackling challenges in creative ways. I enjoy sharing ideas and growing alongside others. My interest lies in AI, ML and DL. Beyond technology, I’m passionate about Kathak, which inspires my creativity and adds a unique rhythm to my journey.</p>
-                    <p><strong>Branch:</strong> IT (2028)</p>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/arni-goyal-b2639b321/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/arni_1408/" target="_blank"><i class="fab fa-instagram"></i></a>
-                    </div>
+                    <div class="profile-icon"><i class="fas fa-calendar-days"></i></div>
+                    <h3>Campus Planning</h3>
+                    <p>Track calendar items, save your own events, and jump quickly to the official handbook and university links.</p>
                 </div>
 
                 <div class="profile-card">
-                    <img src="https://res.cloudinary.com/dafpfjkjb/image/upload/WhatsApp_Image_2025-09-25_at_19_58_37_49cc5e42-photoaidcom-cropped_hmnibt.png" alt="Divya Yadav" style="width: 100px; height: 100px; margin-bottom: 0.1rem; object-fit: cover;">  
-                    <h3>Divya</h3>
-                    <p>Hi, I’m Divya Yadav! I’m passionate about Artificial Intelligence and Web Development, with a constant drive to learn and take on new challenges. I enjoy finding creative ways to solve problems and believe in growing through both technical skills and personal creativity.</p>
-                    <p><strong>Branch:</strong> IT (2028)</p>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/divya-yadav-3b7592322/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/divy.ayadav482/" target="_blank"><i class="fab fa-instagram"></i></a>
-                    </div>
+                    <div class="profile-icon"><i class="fas fa-compass-drafting"></i></div>
+                    <h3>Career Preparation</h3>
+                    <p>Use the built-in roadmaps, CGPA planner, and quick notes area to stay organized across semesters.</p>
                 </div>
             </div>
 
             <div class="feedback-section">
-                <h3 class="feedback-title">Feedback Form</h3>
-                <p style="text-align: center; color: #a0a0a0; margin-bottom: 2rem; font-size: 1rem;">We would love to hear from you!</p>
-                
-                <form id="feedback-form-ajax" action="https://formspree.io/f/mangjylp" method="POST" class="custom-feedback-form">
-                    
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" placeholder="Your name" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="email">Email <span style="font-size:0.8rem; color:#666;">(Optional)</span></label>
-                        <input type="email" id="email" name="email" placeholder="your.email@example.com"> 
-                    </div>
+                <h3 class="feedback-title">Useful Official Links</h3>
+                <p style="text-align: center; color: #a0a0a0; margin-bottom: 2rem; font-size: 1rem;">Open the official pages most students need regularly.</p>
 
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" placeholder="Tell me about your project..." rows="3" required></textarea>
-                    </div>
-                    
-                    <button type="submit" class="submit-feedback-btn">
-                        <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Send Message
-                    </button>
-                    <p id="form-status" style="text-align: center; margin-top: 15px; font-weight: 500; color: #e0e0e0;"></p>
-                </form>
+                <div class="official-links-grid">
+                    <a href="${BRAND.resourcesUrl}" target="_blank" class="submit-feedback-btn">Open E-Resources</a>
+                    <a href="${BRAND.handbookUrl}" target="_blank" class="submit-feedback-btn">Student Handbook</a>
+                    <a href="${BRAND.campusLifeUrl}" target="_blank" class="submit-feedback-btn">Campus Life</a>
+                    <a href="${BRAND.contactUrl}" target="_blank" class="submit-feedback-btn">Contact University</a>
+                </div>
             </div>
         </section>
     `;
-
-    // 3. AJAX Submission Logic
-    const form = document.getElementById("feedback-form-ajax");
-    const status = document.getElementById("form-status");
-
-    if (form) {
-      form.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        const btn = form.querySelector("button");
-        const originalText = btn.innerHTML;
-        btn.innerHTML = "Sending...";
-        btn.disabled = true;
-
-        const data = new FormData(form);
-        fetch(form.action, {
-          method: form.method,
-          body: data,
-          headers: { Accept: "application/json" },
-        })
-          .then((response) => {
-            if (response.ok) {
-              alert("Message sent successfully!");
-              form.reset();
-              status.innerHTML = "Thanks for helping us improve IGDTUWHub!";
-              status.style.color = "#a855f7"; // Purple accent
-            } else {
-              response.json().then((data) => {
-                if (Object.hasOwn(data, "errors")) {
-                  alert(
-                    data["errors"].map((error) => error["message"]).join(", ")
-                  );
-                } else {
-                  alert("Oops! There was a problem submitting your form");
-                }
-              });
-            }
-          })
-          .catch((error) => {
-            alert("Oops! There was a network problem.");
-          })
-          .finally(() => {
-            btn.innerHTML = originalText;
-            btn.disabled = false;
-          });
-      });
-    }
   };
-
   // --- Render Event Calendar (With Delete Option & Fixed PDF) ---
   const renderEventCalendar = (addToHistory = true) => {
     if (addToHistory) {
@@ -1292,7 +1210,7 @@ function solve(input) {
 
     // Helper: Load custom events from LocalStorage
     const getCustomEvents = () => {
-      return JSON.parse(localStorage.getItem("igdtuw_custom_events") || "{}");
+      return JSON.parse(localStorage.getItem("gdgoenka_custom_events") || "{}");
     };
 
     // Helper: Save custom events
@@ -1300,7 +1218,7 @@ function solve(input) {
       const events = getCustomEvents();
       if (!events[dateStr]) events[dateStr] = [];
       events[dateStr].push(eventName);
-      localStorage.setItem("igdtuw_custom_events", JSON.stringify(events));
+      localStorage.setItem("gdgoenka_custom_events", JSON.stringify(events));
     };
 
     // Helper: DELETE custom events
@@ -1311,7 +1229,7 @@ function solve(input) {
         // If array is empty, delete the date key entirely to clean up
         if (events[dateStr].length === 0) delete events[dateStr];
 
-        localStorage.setItem("igdtuw_custom_events", JSON.stringify(events));
+        localStorage.setItem("gdgoenka_custom_events", JSON.stringify(events));
         // Re-render to show changes immediately
         renderCalendar(currentMonth, currentYear);
       }
@@ -1392,7 +1310,7 @@ function solve(input) {
 
       // 1. Official Holidays (No delete button)
       officialHolidays.forEach((h) => {
-        listHtml += `<li><span style="color:#ffc107; font-weight:bold;">${
+        listHtml += `<li><span style="color:#e0b44c; font-weight:bold;">${
           h.split("-")[0]
         } ${new Date(year, month).toLocaleString("default", {
           month: "short",
@@ -1408,7 +1326,7 @@ function solve(input) {
             listHtml += `
                         <li style="display: flex; justify-content: space-between; align-items: center;">
                             <span>
-                                <span style="color:#4b89dc; font-weight:bold;">${eDay} ${new Date(
+                                <span style="color:#7a1f38; font-weight:bold;">${eDay} ${new Date(
               year,
               month
             ).toLocaleString("default", { month: "short" })}:</span> 
@@ -1417,7 +1335,7 @@ function solve(input) {
                             <i class="fas fa-trash delete-event-btn" 
                                data-date="${dateKey}" 
                                data-index="${index}" 
-                               style="color: #d63384; cursor: pointer; margin-left: 10px;"
+                               style="color: #d4a83f; cursor: pointer; margin-left: 10px;"
                                title="Remove Event"></i>
                         </li>`;
           });
@@ -1464,13 +1382,13 @@ function solve(input) {
                     <h3>Quick Links</h3>
                     
                     <button id="academic-cal-btn" class="academic-cal-btn">
-                        <i class="fas fa-file-pdf"></i> View Academic Calendar
+                        <i class="fas fa-file-pdf"></i> View Student Handbook & Calendar
                     </button>
                     
                     <div id="pdf-viewer-container" style="display: none; margin-top: 1rem; border-top: 1px solid #444; padding-top: 1rem;">
                         <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                            <span style="color: #e0e0e0; font-weight: bold;">Academic Calendar</span>
-                            <button id="close-pdf-btn" style="background: #d63384; color: white; border: none; padding: 2px 10px; border-radius: 4px; cursor: pointer;">Close</button>
+                            <span style="color: #e0e0e0; font-weight: bold;">Student Handbook & Calendar</span>
+                            <button id="close-pdf-btn" style="background: #d4a83f; color: white; border: none; padding: 2px 10px; border-radius: 4px; cursor: pointer;">Close</button>
                         </div>
                         <iframe id="pdf-frame" src="" width="100%" height="400px" style="border: 1px solid #444; border-radius: 5px; background: white;"></iframe>
                     </div>
@@ -1522,7 +1440,7 @@ function solve(input) {
         const frame = document.getElementById("pdf-frame");
         // Use Google Docs Viewer for reliable embedding
         const rawPdfUrl =
-          "https://www.igdtuw.ac.in/IGDTUW/uploads/837966111.pdf";
+          BRAND.handbookUrl;
         const embedUrl = `https://docs.google.com/gview?url=${rawPdfUrl}&embedded=true`;
 
         if (container.style.display === "none") {
@@ -1571,7 +1489,7 @@ function solve(input) {
     }
     // ... leave the rest of the function exactly as it is ...
     const savedCourses = JSON.parse(
-      localStorage.getItem("igdtuw_saved_courses") || "null"
+      localStorage.getItem("gdgoenka_saved_courses") || "null"
     );
     let loadCoursesButton = "";
     if (savedCourses) {
@@ -1580,9 +1498,9 @@ function solve(input) {
 
     dynamicContent.innerHTML = `
                     <section class="resources-section section">
-                        <h2>Resources by Branch</h2>
+                        <h2>Resources by Program</h2>
                         <div id="search-container">
-                            <input type="text" id="search-bar" placeholder="Search for a branch...">
+                            <input type="text" id="search-bar" placeholder="Search for a program...">
                             ${loadCoursesButton}
                         </div>
                         <div class="branches-container" id="branches-container">
@@ -1629,7 +1547,7 @@ function solve(input) {
             );
           } else {
             alert("Saved courses data is corrupt or incomplete.");
-            localStorage.removeItem("igdtuw_saved_courses");
+            localStorage.removeItem("gdgoenka_saved_courses");
           }
         });
     }
@@ -1709,7 +1627,7 @@ function solve(input) {
         );
         if (selectedSemester && semesters[selectedSemester]) {
           localStorage.setItem(
-            "igdtuw_saved_courses",
+            "gdgoenka_saved_courses",
             JSON.stringify({
               branch: branchId,
               year: year,
@@ -1773,217 +1691,12 @@ function solve(input) {
   };
 
   const subjectLinks = {
-    "Applied Mathematics":
-      "https://drive.google.com/drive/folders/1LLI98y-jqeJZeXjY6qg4mVXHDiOgMgTP?usp=drive_link",
-    "Applied Physics":
-      "https://drive.google.com/drive/folders/1m0addOBmQjwP8rdl0vZL29tt2PPHDe8R?usp=drive_link",
-    "IT Workshop":
-      "https://drive.google.com/drive/folders/1Z7Jh7pcu4XgBrEL0ACR0UGerwutaxqAY?usp=drive_link",
-    "Programming with Python":
-      "https://drive.google.com/drive/folders/13BGj6bG5bYCRfImMJ0b28Qwfj0SoXfFX?usp=drive_link",
-    "Probability and Statistics":
-      "https://drive.google.com/drive/folders/1_zlQA3XSzkz8OrnePJGU7G6sNhCJ92TY?usp=drive_link",
-    "Environmental Sciences":
-      "https://drive.google.com/drive/folders/1_mNHz2xo30754lAcNJdsQmKZvS3NI_uM?usp=drive_link",
-    "Web Application Development":
-      "https://drive.google.com/drive/folders/1KPMQfQG1kkyevGuhe-pbvL6LrpInkQGC?usp=drive_link",
-    "Basics of Electrical and Electronics Engineering":
-      "https://drive.google.com/drive/folders/1X48lSL1_LIRmoOb_cAlh-AppsnyW0tu_?usp=drive_link",
-    "Communication Skills":
-      "https://drive.google.com/drive/folders/16lHKOBdPbWruYPks3xLFuJte5MzRGtQm?usp=drive_link",
-    "Data Structures":
-      "https://drive.google.com/drive/folders/1FYj-oCqsSg0LJ5qhEctS6sAgS52vR0ac?usp=drive_link",
-    "Introduction to Data Science":
-      "https://drive.google.com/drive/folders/1hF6CzhCaKuJb2YvPI7ypvxKRBL1XKwDe?usp=drive_link",
-    "Soft Skills and Personality Development":
-      "https://drive.google.com/drive/folders/1d9_zPLadzn_ExjNfD0DuOfARScB4mLQ9?usp=drive_link",
-    "Fundamentals of Electrical Sciences":
-      "https://drive.google.com/drive/folders/1W0IL6NrYjt5UCwvH2aYzmHLhnMa6_Kvb?usp=drive_link",
-    "Signals & Systems":
-      "https://drive.google.com/drive/folders/1DilmTPvKwKk6q8_-ctnDEJyXJbkTfhNK?usp=drive_link",
-    "Object Oriented Programming":
-      "https://drive.google.com/drive/folders/1mni41RgLBgtahHYwHRByzsarvuoicBgy?usp=drive_link",
-    "Elements of Mechanical Engineering":
-      "https://drive.google.com/drive/folders/1se-WAPXb9_AWQZ7o1RvsaIVJXLEYOmMa?usp=drive_link",
-    "Engineering Mechanics":
-      "https://drive.google.com/drive/folders/1Tq5JrNZilon7GxkvFh-wN_FEei0J-jJP?usp=drive_link",
-    "Programming with C":
-      "https://drive.google.com/drive/folders/1l0bB5kTo6DHj3fPvXGId-LyP9O_SUpvK?usp=drive_link",
-    "Electronics Workshop":
-      "https://drive.google.com/drive/folders/1aBc1owgICAf_DK20P7I-tR9lDXTmjbAO?usp=drive_link",
-    "Programming Fundamentals":
-      "https://drive.google.com/drive/folders/1-LPF6YxsvldZqxkwMzsJhpHJ01iD3l7i?usp=drive_link",
-    "Workshop Practice":
-      "https://drive.google.com/drive/folders/1y4u16aD_sG51_FtDU6PBL4Dnr3zQc_nk?usp=drive_link",
-    "Discrete Mathematics":
-      "https://drive.google.com/drive/folders/1VxWIJfY791LAWtQrMcTdPtnfuAvVohJp",
-    "Data Structures and Algorithm":
-      "https://drive.google.com/drive/folders/1FYj-oCqsSg0LJ5qhEctS6sAgS52vR0ac",
-    "Database Management Systems":
-      "https://drive.google.com/drive/folders/1jKnE_loOGHCCaxnbDpflBDf6A4EKmMnj?usp=drive_link",
-    "Operations Management":
-      "https://drive.google.com/drive/folders/1Hnpt92cMZNFxA_nGyGLN62TCOy0uIhzP",
-    "Open Source Technologies":
-      "https://drive.google.com/drive/folders/1FbT1675wBhIQ7gVtV3zx3j0lQ7rMXltA",
-    "Indian Knowledge System":
-      "https://drive.google.com/drive/folders/1JKisG10iMNF4qKzmJS9c45dAmUOphS59",
-    "Design and Analysis of Algorithms":
-      "https://drive.google.com/drive/folders/1Z-5TbKvFhYWdEGlEmzrJS3eTUk4zRvnf?usp=drive_link",
-    "Operating Systems":
-      "https://drive.google.com/drive/folders/1wi1wpyJ-NkaZjitHBOlugutWrfHmVZzB?usp=drive_link",
-    "Cloud Computing":
-      "https://drive.google.com/drive/folders/1FJn3W-bgHF9bllkkDAtd6xhjspqEeX6E?usp=drive_link",
-    "Software Engineering":
-      "https://drive.google.com/drive/folders/1SJMMxPDMypkQbbP02oFPfIKTwOMI6uPY?usp=drive_link",
-    "Fundamentals of Devops":
-      "https://drive.google.com/drive/folders/1TLRSwOtOMpuW1yyxr5lrpgmadwgVsEbC?usp=drive_link",
-    "Artificial Intelligence":
-      "https://drive.google.com/drive/folders/1IE-_mXKynVWpojvvOGCCMhJHPhPExt0A?usp=drive_link",
-    "Computer Organization and Architecture":
-      "https://drive.google.com/drive/folders/1pr5vlwc1AFVmZQgsQkDz8VDE_qzf6eAE?usp=drive_link",
-    "Data Communication and Computer Networks":
-      "https://drive.google.com/drive/folders/1c7e9-jFw82_EqKRBdhYk8O_wrnbBqoVs?usp=drive_link",
-    "Advanced IoT and Real World Applications":
-      "https://drive.google.com/drive/folders/1FciF5VeeKg4-iXVcrTE3KzNTh3aHn89d?usp=drive_link",
-    "Computer Networks":
-      "https://drive.google.com/drive/folders/1COjUvylpWabPNpaV7KcPU_MJ_rDzHUnj?usp=drive_link",
-    "Analog Electronics":
-      "https://drive.google.com/drive/folders/1aM54lOajoK0Sv3RGIbtypwDudtZ6uKHX?usp=drive_link",
-    "Electromagnetic Field Theory & Antenna":
-      "https://drive.google.com/drive/folders/1Lw8ET8ldSqx4JFv8LUm3DYiIdZeNCUzp?usp=drive_link",
-    "Digital Communication Systems":
-      "https://drive.google.com/drive/folders/16Tixly8QPx2Jktypc7gHPKT_toGoVIfR?usp=drive_link",
-    "Control Systems":
-      "https://drive.google.com/drive/folders/18XQwSUrOdVrLXwfxfZH53aRauT1gcd-z?usp=drive_link",
-    "Thermal Engineering - II":
-      "https://drive.google.com/drive/folders/1WOD4b4aSSXennn_u7zTpN7LWG3hBnunb?usp=drive_link",
-    "Production Technology - II":
-      "https://drive.google.com/drive/folders/1tGhsRereUlVSGEONPYyo0r_FdV6ZV2wv?usp=drive_link",
-    "Fluid Mechanics and Hydraulic Machines":
-      "https://drive.google.com/drive/folders/1RUXOPf9OxMf9K1l9-5ssJl9NLHhr0XZA?usp=drive_link",
-    "Strength of Materials":
-      "https://drive.google.com/drive/folders/1XOX7lJEhWfXcNAr3LMuhWjo0I47iYrJR?usp=drive_link",
-    "IoT Lab":
-      "https://drive.google.com/drive/folders/15qXoIellUeSYWs2B2pVpvXmS8Y8xmGlD?usp=drive_link",
-
-    //"subject": "link",
-    // add more subjects here...
+    default: BRAND.resourcesUrl,
   };
 
   const pyqLinks = {
-    "Data Communication and Computer Networks":
-    "coming-soon.html",
-    "Workshop Practice":
-    "coming-soon.html",
-    "Applied Mathematics":
-      "https://drive.google.com/drive/folders/1vuQlxljaUk-nd1J7cLsGeM9P4BisY54v?usp=drive_link",
-    "Applied Physics":
-      "https://drive.google.com/drive/folders/1lD2QvIAW_7beX65zqu9rKYBgCa1fkqCs?usp=drive_link",
-    "Programming with Python":
-      "https://drive.google.com/drive/folders/1HhJlqmXWmRuoODcax-PbLEjdsdb_y55x?usp=drive_link",
-    "IT Workshop":
-      "https://drive.google.com/drive/folders/1WWSY6PQdv--uGEHlu20Z376LM3GA8IDq?usp=drive_link",
-    "Communication Skills":
-      "https://drive.google.com/drive/folders/1lLbwQNr_i5iiM0tlImezsEMWYOAfaOVB?usp=drive_link",
-    "Environmental Sciences":
-      "https://drive.google.com/drive/folders/1OUEnMuy0eZnE8gSqcjSB5u35WNIY6NVt?usp=drive_link",
-    "Introduction to Data Science":
-      "https://drive.google.com/drive/folders/1ROIfGg9IB_m20iRb6IgrQguL-xgnuYQN?usp=drive_link",
-    "Web Application Development":
-      "https://drive.google.com/drive/folders/19AUfb-6i1LukbpkwdYWpv6HNEVn5Wper?usp=drive_link",
-    "Soft Skills and Personality Development":
-      "https://drive.google.com/drive/folders/1_Teky5w13k88V_zKHgpQTb7v1XyD2_8f?usp=drive_link",
-    "Probability and Statistics":
-      "https://drive.google.com/drive/folders/1HDqQX8EGhHA2HvQXSIM_QZ54ojtKX__q?usp=drive_link",
-    "Object Oriented Programming":
-      "https://drive.google.com/drive/folders/1BVZ5szuIywvNNu_FYc7xY5AdyQirTU0m?usp=drive_link",
-    "Discrete Mathematics":
-      "https://drive.google.com/drive/folders/1-y7yYuKIgqs35f4tguQwHv8O9RbaIYx2",
-    "Software Engineering":
-      "https://drive.google.com/drive/folders/1j-mLBHgBjG0cNBSeSDRN6XfrI5D1uPYv",
-    "Design and Analysis of Algorithm":
-      "https://drive.google.com/drive/folders/1Ty7qvCZsYghf4x9aQKev_a2oukkdra8E",
-    "Operations Management":
-      "https://drive.google.com/drive/folders/1PJfbTUJ-xL4x12DLb3Fp_IgZA8Y6Pcw1",
-    "Artificial Intelligence":
-      "https://drive.google.com/drive/folders/1j8MkHSglhUEEjtacSjaA_GCtbvp9BCDo",
-    "Computer Networks":
-      "https://drive.google.com/drive/folders/1gaOxKWX5jPiw-qGICgU6KkBW8bRP-yiM",
-    "Operating Systems":
-      "https://drive.google.com/drive/folders/1nvXoCsuMLx1TZqG4oG4SjU_o6x93huln",
-    "Data Structures and Algorithm":
-      "https://drive.google.com/drive/folders/1JQHLCETFYXILJU8aYZ4hw6tPofHhdO8I",
-    "Basics of Electrical and Electronics Engineering":
-      "https://drive.google.com/drive/folders/131wqerkY-ygTtDpDkyJzG8vWo751rKgp",
-    "Database Management Systems":
-      "https://drive.google.com/drive/folders/1WvVDqC7XKC-w5FmB4jeUPXnDqB4HP8Mh?usp=drive_link",
-    "Programming with C":
-      "https://drive.google.com/drive/folders/13JYqi-6qzWiuqyNcQmO2F6HQGitJriRY",
-    "Signals & Systems":
-      "https://drive.google.com/drive/folders/1-xBztDfOZEFvEjkhp_5lIk7yY-nl7uhe",
-    "Programming Fundamentals":
-      "https://drive.google.com/drive/folders/1l3RxhRQhOrVr7ItJpH_2Kce_Ur8nsDUE",
-    "Electronics Workshop":
-      "coming-soon.html",
-    "Fundamentals of Electrical Sciences":
-      "coming-soon.html",
-    "Ergonomic Design":
-      "coming-soon.html",
-    "Introduction to Internet of Things":
-       "https://drive.google.com/drive/folders/10wc-MPYlVwJbeAQp6Od_66Jn6ZDi2ney",
-    "Advanced IoT and Real World Applications":
-      "coming-soon.html",
-    "Cloud Computing":
-      "coming-soon.html",
-    "Fundamentals of Devops":
-      "coming-soon.html",
-    "Data Structures": 
-      "https://drive.google.com/drive/folders/1JQHLCETFYXILJU8aYZ4hw6tPofHhdO8I",
-    "Mobile Application Development":
-      "https://drive.google.com/drive/folders/1n5ODhFZac24Zd4mktc1YZPoUvQPN4xEu",
-    "Network Analysis and Synthesis":
-      "coming-soon.html",
-    "Indian Knowledge System":
-      "https://drive.google.com/drive/folders/1psUnoWfLg3VgpUB3sabYZCEpAapQqEdO",
-    "Open Source Technologies":
-      "https://drive.google.com/drive/folders/1DTdBKXqoEY0EVLH9aoxj6Inr6SVij6iX",
-    "Engineering Graphics & CAD Modelling":
-      "coming-soon.html",
-    "Engineering Materials":
-      "coming-soon.html",
-    "Numerical Techniques for Engineers":
-      "coming-soon.html",
-    "Production Technology-I":
-      "coming-soon.html",
-    "Thermal Engineering-I":
-      "coming-soon.html",
-    "Robotics Lab":
-      "coming-soon.html",
-    "Thermal Engineering-II":
-      "coming-soon.html",
-    "Production Technology-II":
-      "coming-soon.html",
-    "Fluid Mechanics and Hydraulic Machines":
-      "coming-soon.html",
-    "Strength of Materials":
-      "https://drive.google.com/drive/folders/1-X__gb4stO7p8SBnpdkZHsYWNZwF1SHn",
-    "IoT Lab":
-      "coming-soon.html",
-    "Calculus I":
-      "coming-soon.html",
-    "Calculus II":
-      "coming-soon.html",
-    "Linear Algebra":
-      "coming-soon.html",
-    "Programming Tools for Mathematics":
-      "coming-soon.html",
-    "Design and Analysis of Algorithms":
-      "https://drive.google.com/drive/folders/1Ty7qvCZsYghf4x9aQKev_a2oukkdra8E",
-
-    
-    // keep adding subjects with their PYQ links...
+    default: "coming-soon.html",
   };
-
   const renderSubjectOptions = (
     subject,
     branch,
@@ -2005,18 +1718,18 @@ function solve(input) {
       );
     }
 
-    const notesLink = subjectLinks[subject] || "#";
-    const pyqLink = pyqLinks[subject] || "#"; // Handle missing pyq links safely
+    const notesLink = subjectLinks[subject] || subjectLinks.default;
+    const pyqLink = pyqLinks[subject] || pyqLinks.default;
 
     dynamicContent.innerHTML = `
     <section class="subject-options-section section">
       <h2>${subject}</h2>
       <div class="notes-and-pyq-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
         <a href="${notesLink}" target="_blank" style="text-decoration: none">
-          <div class="card notes-option" style="padding: 2rem; font-size: 1.5rem">Notes</div>
+          <div class="card notes-option" style="padding: 2rem; font-size: 1.5rem">Notes & References</div>
         </a>
         <a href="${pyqLink}" target="_blank" style="text-decoration: none;">
-          <div class="card pyq-option" style="padding: 2rem; font-size: 1.5rem;">PYQ</div>
+          <div class="card pyq-option" style="padding: 2rem; font-size: 1.5rem;">Past Papers</div>
         </a>
       </div>
       <button class="game-back-btn" id="back-to-subjects" 
@@ -2128,7 +1841,7 @@ function solve(input) {
     );
 
     const savedNotes = JSON.parse(
-      localStorage.getItem("igdtuw_saved_notes") || "[]"
+      localStorage.getItem("gdgoenka_saved_notes") || "[]"
     );
 
     savedNotesContainer.innerHTML = "";
@@ -2157,7 +1870,7 @@ function solve(input) {
           };
           savedNotes.push(newNote);
           localStorage.setItem(
-            "igdtuw_saved_notes",
+            "gdgoenka_saved_notes",
             JSON.stringify(savedNotes)
           );
           notesArea.value = "";
@@ -2184,7 +1897,7 @@ function solve(input) {
       button.addEventListener("click", (e) => {
         const index = e.target.dataset.index;
         savedNotes.splice(index, 1);
-        localStorage.setItem("igdtuw_saved_notes", JSON.stringify(savedNotes));
+        localStorage.setItem("gdgoenka_saved_notes", JSON.stringify(savedNotes));
         loadNotes();
       });
     });
@@ -2357,177 +2070,71 @@ function solve(input) {
     },
   };
   const societiesData = [
-    // --- TECHNICAL ---
     {
-      name: "TechNeeds",
-      category: "Technical",
-      type: "Tech Community",
-      desc: "A vibrant community for tech enthusiasts offering resources, hackathons, and expert sessions to foster innovation.",
-      link: "https://www.instagram.com/techneeds_igdtuw_/",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/Tech_needs_image_f83gtz.jpg",
+      name: "Open Access E-Resources",
+      category: "Academic",
+      type: "Library & Research",
+      desc: "Official open access journals, books, repositories, and scholarly material curated by the university library.",
+      link: BRAND.resourcesUrl,
+      icon: "fas fa-book-open",
     },
     {
-      name: "Lean In IGDTUW",
-      category: "Technical",
-      type: "Mentorship",
-      desc: "A thriving community fostering collaboration and sisterhood through mentorship circles and expert-led sessions.",
-      link: "https://www.instagram.com/leanin.igdtuw/",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/lean_in_igdtuw_logo_crtjw2.jpg",
+      name: "Student Handbook",
+      category: "Academic",
+      type: "Calendar & Policies",
+      desc: "The handbook includes the academic calendar, regulations, student services, and key deadlines for the session.",
+      link: BRAND.handbookUrl,
+      icon: "fas fa-file-lines",
     },
     {
-      name: "AWS Cloud Club",
-      category: "Technical",
-      type: "Cloud Computing",
-      desc: "Student-driven community deepening understanding of Amazon Web Services through events and industry connections.",
-      link: "https://www.instagram.com/awscloudclubigdtuw/",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764330494/Aws_cloud_zxqfdl.jpg",
+      name: "Campus Life",
+      category: "Campus",
+      type: "Clubs & Societies",
+      desc: "Explore student life, clubs, societies, sports, culture, and the wider on-campus experience at GD Goenka University.",
+      link: BRAND.campusLifeUrl,
+      icon: "fas fa-users",
     },
     {
-      name: "Minerva",
-      category: "Technical",
-      type: "Tech Forum",
-      desc: "A technical forum where alumni and professionals share expertise in Web Dev, AR/VR, and Robotics.",
-      link: "https://www.instagram.com/minerva.igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764330562/fad42caf-5e74-4b72-854b-07045dbc8f66.png",
+      name: "Events & Celebrations",
+      category: "Campus",
+      type: "Festivals & Highlights",
+      desc: "Follow official university events, annual celebrations, and flagship campus activities such as Acceleron.",
+      link: BRAND.eventsUrl,
+      icon: "fas fa-calendar-days",
     },
     {
-      name: "AI Club",
-      category: "Technical",
-      type: "Artificial Intelligence",
-      desc: "Collaborative space for AI/ML enthusiasts to delve into technologies via workshops and hackathons.",
-      link: "https://www.instagram.com/aiclubigdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764330610/7c27a5cc-873c-488f-a49c-e3180538c87b.png",
+      name: "Entrepreneurship Club",
+      category: "Innovation",
+      type: "Startups & Ideation",
+      desc: "A university-backed space for innovation, student ventures, ideation sessions, and entrepreneurial exposure.",
+      link: BRAND.entrepreneurshipUrl,
+      icon: "fas fa-lightbulb",
     },
     {
-      name: "GDG IGDTUW",
-      category: "Technical",
-      type: "Development",
-      desc: "Google Developer Student Club focusing on Android, Flutter, and Cloud skills to solve real-world problems.",
-      link: "https://www.instagram.com/gdg_igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764330705/6abd3bc5-6f0e-4de2-b980-8307235ab70d.png",
+      name: "Wellbeing",
+      category: "Wellness",
+      type: "Support & Care",
+      desc: "Access official wellbeing resources designed around student support, health, and a safer campus experience.",
+      link: BRAND.wellbeingUrl,
+      icon: "fas fa-heart-pulse",
     },
     {
-      name: "AssetMerkle",
-      category: "Technical",
-      type: "Web3 & Blockchain",
-      desc: "Student-led Web3 community hosting hackathons and hands-on learning in a pressure-free environment.",
-      link: "https://www.instagram.com/assetmerkle.igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764330784/de617b45-be88-4826-bc4d-dbf80e64da98.png",
+      name: "Admissions Portal",
+      category: "Official",
+      type: "Programmes & Apply",
+      desc: "View current admissions information, programme listings, and the official application portal.",
+      link: BRAND.applyUrl,
+      icon: "fas fa-graduation-cap",
     },
     {
-      name: "IEEE IGDTUW",
-      category: "Technical",
-      type: "Professional Body",
-      desc: "Empowering women in technical roles and driving social impact through the Sparsh Outreach Program.",
-      link: "https://www.instagram.com/ieeeigdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764330853/2ca9f831-d377-4bb1-80d8-cb2977662c9b.png",
-    },
-    {
-      name: "Microsoft Student Chapter",
-      category: "Technical",
-      type: "Technical",
-      desc: "The go-to community for guidance in Engineering, Web Dev, AR/VR, and Data Analytics.",
-      link: "https://www.instagram.com/msc.igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764330908/f3c29829-4697-4ee0-ae03-79b2be80a1e8.png",
-    },
-    {
-      name: "Nirvana",
-      category: "Technical",
-      type: "Design",
-      desc: "A unique platform to explore UI/UX, graphic design, and branding with mentorship and competitions.",
-      link: "https://www.instagram.com/designclubigdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764330973/aae5c8e2-6301-444a-ad2a-3e0ebb902cc9.png",
-    },
-
-    // --- CULTURAL ---
-    {
-      name: "Taarangana",
-      category: "Cultural",
-      type: "Cultural Fest",
-      desc: "The annual cultural fest of IGDTUW, bringing together music, art, dance, and grand celebrations.",
-      link: "https://www.instagram.com/taarangana/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764331042/f03b1487-8ba8-45d4-93ae-e0ec840ec9a9.png",
-    },
-    {
-      name: "Tarannum",
-      category: "Cultural",
-      type: "Music Society",
-      desc: "Vibrant platform for exploring musical talents across genres like classical, semi-classical, and a capella.",
-      link: "https://www.instagram.com/tarannum.igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764331130/8bca0b91-0982-4194-85fe-bc322c69dfe9.png",
-    },
-    {
-      name: "Hypnotics",
-      category: "Cultural",
-      type: "Dance Society",
-      desc: "The Western Dance Society renowned for its charm, talent, and excellence in Waacking, Locking, and Hip-hop.",
-      link: "https://www.instagram.com/hypnotics_igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764331187/1108bd98-b61d-4780-ad47-578f36c33b29.png",
-    },
-    {
-      name: "Rahnuma",
-      category: "Cultural",
-      type: "Dramatics",
-      desc: "The dramatics society known for street plays and stage productions that drive social change.",
-      link: "https://www.instagram.com/rahnuma_igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764331276/ddfbce9a-38bc-4302-a4b2-962c17eb2f11.png",
-    },
-    {
-      name: "Zena",
-      category: "Cultural",
-      type: "Fashion Society",
-      desc: "Where creativity meets the runway. Zena challenges stereotypes and celebrates diversity in fashion.",
-      link: "https://www.instagram.com/zena.igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764331329/76e92632-6530-4464-9194-298228a5c5a9.png",
-    },
-
-    // --- MEDIA & CREATIVE ---
-    {
-      name: "Prekshya",
-      category: "Media",
-      type: "Photography",
-      desc: "Capturing the essence of university life through photowalks, workshops, and creative coverage.",
-      link: "https://www.instagram.com/prekshya_igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764331387/75511677-c07f-440e-af83-5586a57bd0ec.png",
-    },
-
-    // --- LITERARY & OTHERS ---
-    {
-      name: "Finivesta",
-      category: "Literary",
-      type: "Finance",
-      desc: "Cultivating a community passionate about financial literacy, ethical practices, and the world of economy.",
-      link: "https://www.instagram.com/finivesta_igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764331452/0fe58a36-1e3c-4da9-a778-be0f5af07e65.png",
-    },
-    {
-      name: "Synergy",
-      category: "Sports",
-      type: "Sports Club",
-      desc: "The official Sports Club of IGDTUW, promoting physical fitness, team spirit, and athletic excellence.",
-      link: "https://www.instagram.com/synergy_igdtuw/?hl=en",
-      image:
-        "https://res.cloudinary.com/dz69xznw7/image/upload/v1764331506/1ff51e81-d878-4f15-83ba-5df3c0a97762.png",
+      name: "Contact University",
+      category: "Official",
+      type: "Help Desk",
+      desc: "Official contact page for admissions, support, and general university enquiries.",
+      link: BRAND.contactUrl,
+      icon: "fas fa-phone-volume",
     },
   ];
-
   // --- 2. Render Societies Function (Sorted List) ---
   const renderSocieties = (addToHistory = true) => {
     if (addToHistory) {
@@ -2535,7 +2142,7 @@ function solve(input) {
     }
 
     // 1. Sort the Data: Technical -> Cultural -> Media -> Literary -> Sports
-    const sortOrder = ["Technical", "Cultural", "Media", "Literary", "Sports"];
+    const sortOrder = ["Academic", "Campus", "Innovation", "Wellness", "Official"];
 
     // Create a sorted copy of the data
     const sortedSocieties = [...societiesData].sort((a, b) => {
@@ -2547,12 +2154,12 @@ function solve(input) {
       .map(
         (soc) => `
     <div class="society-card">
-        <img src="${soc.image}" alt="${soc.name}" class="society-logo">
+        <div class="society-logo society-icon" aria-hidden="true"><i class="${soc.icon}"></i></div>
         <h3>${soc.name}</h3>
         <span class="society-type">${soc.type}</span>
         <p>${soc.desc}</p>
         <a href="${soc.link}" target="_blank" class="society-link-btn">
-            <i class="fab fa-instagram"></i> Visit Page
+            <i class="fas fa-arrow-up-right-from-square"></i> Open Link
         </a>
     </div>
   `
@@ -2562,11 +2169,11 @@ function solve(input) {
     // 3. Render
     dynamicContent.innerHTML = `
     <section class="section">
-        <h2>Student Societies</h2>
+        <h2>Campus Communities</h2>
         
         <div id="search-container" style="max-width: 500px; margin: 0 auto 3rem auto;">
             <input type="text" id="society-search-bar" 
-                   placeholder="Search societies by name..." 
+                   placeholder="Search official links by name or category..." 
                    style="width: 100%; padding: 1rem; border-radius: 5px; border: 1px solid #444; background-color: #2a2a2a; color: #e0e0e0; font-size: 1.1rem;">
         </div>
         
@@ -2675,7 +2282,7 @@ function solve(input) {
       if (board[index] !== "" || !isGameActive) return;
       board[index] = currentPlayer;
       cell.innerHTML = currentPlayer;
-      cell.style.color = currentPlayer === "X" ? "#4b89dc" : "#d63384";
+      cell.style.color = currentPlayer === "X" ? "#7a1f38" : "#d4a83f";
       checkResult();
     };
 
@@ -2747,7 +2354,7 @@ function solve(input) {
     shuffledCards.forEach((value) => {
       const cardElement = document.createElement("div");
       cardElement.classList.add("memory-card", "flipped");
-      cardElement.innerHTML = `<div class="back" style="background-color: #d63384;"></div><div class="front">${value}</div>`;
+      cardElement.innerHTML = `<div class="back" style="background-color: #d4a83f;"></div><div class="front">${value}</div>`;
       grid.appendChild(cardElement);
     });
 
@@ -2939,7 +2546,7 @@ function solve(input) {
       width: 10,
       height: 100,
       score: 0,
-      color: "#4b89dc",
+      color: "#7a1f38",
       dy: 0, // for keyboard movement
     };
 
@@ -2949,7 +2556,7 @@ function solve(input) {
       width: 10,
       height: 100,
       score: 0,
-      color: "#d63384",
+      color: "#d4a83f",
     };
 
     let animationFrameId = null;
@@ -3391,7 +2998,7 @@ function solve(input) {
     dynamicContent.innerHTML = `
     <section class="pomodoro-section">
       <h1>Pomodoro Timer</h1>
-      <p>Boost your focus with the Pomodoro Technique ⏳</p>
+      <p>Boost your focus with the Pomodoro Technique.</p>
 
       <div class="pomodoro-card">
         <!-- Session Buttons -->
@@ -3413,7 +3020,7 @@ function solve(input) {
 
         <!-- Music Controls -->
         <div class="music-section">
-          <h3>🎶 Focus Music</h3>
+          <h3>Focus Music</h3>
           
           <!-- Music Mode Selector -->
           <div class="music-modes">
@@ -3422,7 +3029,7 @@ function solve(input) {
             <button id="rainy-mode" class="music-mode-button">Rainy Day</button>
           </div>
           <audio id="audio-player"></audio>
-          <button id="play-pause-btn">▶️ Play</button>
+          <button id="play-pause-btn">Play</button>
         </div>
       </div>
     </section>
@@ -3466,7 +3073,7 @@ function solve(input) {
           updateTimerDisplay();
           if (currentTime <= 0) {
             clearInterval(timer);
-            alert("⏰ Time’s Up!");
+            alert("Time's up!");
             resetTimer();
           }
         }
@@ -3557,7 +3164,7 @@ function solve(input) {
 
       // Force button text to say "Pause" so it stays in sync
       const btn = document.getElementById("play-pause-btn");
-      if (btn) btn.textContent = "⏸️ Pause";
+      if (btn) btn.textContent = "Pause";
       // --- FIX ENDS HERE ---
     }
 
@@ -3566,10 +3173,10 @@ function solve(input) {
     playPauseBtn.addEventListener("click", () => {
       if (audioPlayer.paused) {
         audioPlayer.play();
-        playPauseBtn.textContent = "⏸️ Pause";
+        playPauseBtn.textContent = "Pause";
       } else {
         audioPlayer.pause();
-        playPauseBtn.textContent = "▶️ Play";
+        playPauseBtn.textContent = "Play";
       }
     });
 
@@ -3597,18 +3204,16 @@ function solve(input) {
 
   const botIntents = {
     greetings: [
-      "Hello! 👋 How can I help you with IGDTUWHub?",
-      "Hi there! 😊 What would you like to know?",
-      "Hey! 👩‍💻 Need help navigating IGDTUWHub?",
+      "Hello! How can I help you with GD Goenka Hub?",
+      "Hi there! What would you like to know?",
+      "Need help navigating GD Goenka Hub?",
     ],
     roadmaps: [
       {
-        text: "🚀 Taking you to the Career Roadmaps section!",
+        text: "Taking you to the Career Roadmaps section.",
         action: () => {
-          // 1. Always render home to ensure the section exists
           renderHome();
 
-          // 2. Wait slightly longer (300ms) for the HTML to render, then scroll
           setTimeout(() => {
             const section = document.getElementById("roadmaps-section");
             if (section) {
@@ -3619,72 +3224,61 @@ function solve(input) {
       },
     ],
 
-    // ... other intents ...
-
     societies: [
       {
-        text: "🤝 Opening the Societies page for you!",
+        text: "Opening the communities page for you.",
         action: () => {
-          // Call the function directly instead of simulating a click
           renderSocieties();
         },
       },
     ],
-    // ADD THESE THREE NEW SECTIONS:
     okay: [
       "Glad to help!",
       "Awesome!",
       "Great! Let me know if you need anything else.",
     ],
-    thanks: ["You're welcome! 😊", "Happy to help!", "No problem!"],
-    bye: ["Goodbye! 👋", "See you later!", "Have a great day!"],
-
-    // ... keep your existing resources, games, etc ...
+    thanks: ["You're welcome!", "Happy to help!", "No problem!"],
+    bye: ["Goodbye!", "See you later!", "Have a great day!"],
     games: [
       {
-        text: "🎮 Opening the Games section for you!",
+        text: "Opening the games section for you.",
         action: () => renderGames(),
       },
     ],
-
-    // UPDATE THIS: Direct call to renderSocieties()
-
-    // UPDATE THIS: Direct call to renderResources()
     resources: [
       {
-        text: "📚 Loading Resources...",
+        text: "Loading resources.",
         action: () => renderResources(),
       },
     ],
     cgpa: [
       {
-        text: "📊 Opening the CGPA Calculator...",
+        text: "Opening the CGPA calculator.",
         action: () => loadSection("notes-link"),
       },
     ],
     about: [
       {
-        text: "👩‍💻 Let me show you About Us.",
+        text: "Let me show you the About section.",
         action: () => loadSection("about-us-link"),
       },
     ],
     events: [
       {
-        text: "📅 Loading Events section now!",
+        text: "Loading the events section now.",
         action: () => loadSection("events-link"),
       },
     ],
     pomodoro: [
       {
-        text: "⏳ Taking you to Pomodoro Timer...",
+        text: "Taking you to the Pomodoro timer.",
         action: () => loadSection("pomodoro-link"),
       },
     ],
     fallback: [
-      "🤔 Sorry, I didn’t get that. Try asking about resources, games, CGPA calculator, or events.",
+      "Sorry, I didn't get that. Try asking about resources, games, the CGPA calculator, or events.",
     ],
   };
-
   // --- Utility: Pick a random response from an intent ---
   const getRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
@@ -3697,7 +3291,7 @@ function solve(input) {
     messageEl.style.maxWidth = "80%";
 
     if (sender === "user") {
-      messageEl.style.backgroundColor = "#4b89dc";
+      messageEl.style.backgroundColor = "#7a1f38";
       messageEl.style.color = "white";
       messageEl.style.marginLeft = "auto";
     } else {
@@ -3862,7 +3456,7 @@ function solve(input) {
     const isVisible = chatbotBox.style.display === "flex";
     chatbotBox.style.display = isVisible ? "none" : "flex";
     if (!isVisible) {
-      addMessage("bot", "👋 Hi! I'm your assistant. How can I help you today?");
+      addMessage("bot", "Hi! I'm your assistant. How can I help you today?");
     }
   });
   chatbotClose.addEventListener("click", () => {

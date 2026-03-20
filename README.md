@@ -1,6 +1,6 @@
-# IGDTUWhub 🚀
+# GD Goenka Hub
 
-IGDTUWHub is a modern, responsive web platform designed specifically for students of **Indira Gandhi Delhi Technical University for Women (IGDTUW)**.  
+GD Goenka Hub is a modern, responsive student resource platform adapted for **GD Goenka University**.
 It serves as a **centralized academic and productivity hub** that includes:
 
 - 🎓 Semester-wise notes & PYQs  
@@ -67,4 +67,4 @@ This project is proudly built and maintained by:
 - 👨‍💻 **Arni Goyal** – Backend Logic & Integrations  
 - 👩‍💻 **Divya Yadav** – Features & Content Management  
 
-💡 Contributions by the team ensure IGDTUWHub stays student-friendly, resourceful, and always evolving.
+This version is reworked for GD Goenka University with university-specific branding, campus links, and a neutral academic resource structure.

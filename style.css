@@ -1,8 +1,6 @@
 * {
   box-sizing: border-box;
 }
-/* Add this to style.css */
-/* Add this to style.css */
 
 .society-logo {
   width: 80px;
@@ -10,8 +8,20 @@
   border-radius: 50%; /* Makes the image round */
   object-fit: cover; /* Ensures image doesn't stretch */
   margin-bottom: 1rem;
-  border: 2px solid #4b89dc; /* Optional: Adds a blue border */
+  border: 2px solid #7a1f38; /* Optional: Adds a blue border */
   align-self: center; /* Centers the image in the flex container */
+}
+
+.society-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(122, 31, 56, 0.18), rgba(212, 168, 63, 0.2));
+}
+
+.society-icon i {
+  font-size: 1.8rem;
+  color: #e0b44c;
 }
 
 
@@ -43,18 +53,18 @@
 .calendar-grid .day.header {
   background-color: transparent;
   font-weight: bold;
-  color: #4b89dc;
+  color: #7a1f38;
   aspect-ratio: auto;
   padding-bottom: 0.5rem;
 }
 
 .calendar-grid .today {
-  border: 2px solid #4b89dc;
-  background-color: rgba(75, 137, 220, 0.1);
+  border: 2px solid #7a1f38;
+  background-color: rgba(122, 31, 56, 0.12);
 }
 
 .calendar-grid .day.has-event {
-  background-color: rgba(255, 193, 7, 0.1);
+  background-color: rgba(212, 168, 63, 0.14);
 }
 
 .day-number {
@@ -66,10 +76,10 @@
 .calendar-grid .event-dot {
   width: 6px;
   height: 6px;
-  background-color: #ffc107;
+  background-color: #e0b44c;
   border-radius: 50%;
   margin-top: 4px;
-  box-shadow: 0 0 5px rgba(255, 193, 7, 0.6);
+  box-shadow: 0 0 5px rgba(224, 180, 76, 0.4);
 }
 /* Societies Page Styles */
 .societies-container {
@@ -94,17 +104,17 @@
 .society-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
-  border-color: #4b89dc;
+  border-color: #7a1f38;
 }
 
 .society-card h3 {
-  color: #4b89dc;
+  color: #7a1f38;
   margin-top: 0.5rem;
   font-size: 1.4rem;
 }
 
 .society-type {
-  color: #ffc107;
+  color: #e0b44c;
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -131,7 +141,7 @@
 }
 
 .society-link-btn:hover {
-  background-color: #4b89dc;
+  background-color: #7a1f38;
 }
 /* --- Vertical, Modern, Dark UI Form --- */
 
@@ -200,7 +210,7 @@
 /* Focus Effect (Purple Glow) */
 .custom-feedback-form input:focus,
 .custom-feedback-form textarea:focus {
-  border-color: #8a2be2;
+  border-color: #b07a24;
   background-color: #20242c;
   box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.2);
 }
@@ -223,7 +233,7 @@
   border-radius: 10px;
   cursor: pointer;
   margin-top: 1rem;
-  background: linear-gradient(90deg, #9f55ff 0%, #4b89dc 100%);
+  background: linear-gradient(90deg, #c08a2d 0%, #7a1f38 100%);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   align-items: center;
@@ -232,7 +242,7 @@
 
 .submit-feedback-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(159, 85, 255, 0.4);
+  box-shadow: 0 5px 15px rgba(176, 122, 36, 0.35);
 }
 body {
   background-color: #121212;
@@ -485,25 +495,25 @@ body {
 
 /* Individual Face Icon Colors */
 .face.front::before {
-  background-color: #4b89dc;
+  background-color: #7a1f38;
 }
 .face.back::before {
-  background-color: #d63384;
+  background-color: #d4a83f;
 }
 .face.right::before {
-  background-color: #ffc107;
+  background-color: #e0b44c;
 }
 .face.left::before {
   background-color: #0d6efd;
 }
 .face.top::before {
-  background-color: #198754;
+  background-color: #7a1f38;
 }
 .face.bottom::before {
   background-color: #fd7e14;
 }
 
-/* 📱 Mobile Support - Adjust cube size and depth */
+/* Mobile Support - Adjust cube size and depth */
 @media (max-width: 500px) {
   .cube-container {
     max-width: 180px;
@@ -628,13 +638,13 @@ body {
 }
 
 .easy-box .front {
-  background-color: #4b89dc;
+  background-color: #7a1f38;
 }
 .medium-box .front {
-  background-color: #ffc107;
+  background-color: #e0b44c;
 }
 .hard-box .front {
-  background-color: #d63384;
+  background-color: #d4a83f;
 }
 
 .branch-card:hover,
@@ -659,16 +669,16 @@ body {
 
 /* Branch card specific colors */
 .branch-card[data-branch="cse-ai"] i {
-  color: #4b89dc;
+  color: #7a1f38;
 }
 .branch-card[data-branch="cse"] i {
-  color: #d63384;
+  color: #d4a83f;
 }
 .branch-card[data-branch="ece-ai"] i {
-  color: #198754;
+  color: #7a1f38;
 }
 .branch-card[data-branch="ece"] i {
-  color: #ffc107;
+  color: #e0b44c;
 }
 .branch-card[data-branch="it"] i {
   color: #0dcaf0;
@@ -739,7 +749,7 @@ td input {
 .calculate-btn,
 .add-subject-btn {
   width: 100%;
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   color: #fff;
   border: none;
   padding: 1rem;
@@ -752,10 +762,10 @@ td input {
 }
 .calculate-btn:hover,
 .add-subject-btn:hover {
-  background-color: #386ba1;
+  background-color: #5a1228;
 }
 .remove-subject-btn {
-  background-color: #d63384;
+  background-color: #d4a83f;
   color: #fff;
   border: none;
   padding-top: 0.5rem;
@@ -773,7 +783,7 @@ td input {
   text-align: center;
   font-size: 2rem;
   font-weight: bold;
-  color: #4b89dc;
+  color: #7a1f38;
 }
 
 /* Games and Quick Notes Section */
@@ -817,7 +827,7 @@ td input {
 .game-card i {
   font-size: 2.5rem;
   margin-bottom: 0.5rem;
-  color: #4b89dc;
+  color: #7a1f38;
 }
 
 .quick-notes-section textarea {
@@ -841,7 +851,7 @@ td input {
 #save-note-btn,
 #save-pdf-btn {
   flex: 1;
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   color: #fff;
   border: none;
   padding: 0.8rem;
@@ -854,7 +864,7 @@ td input {
 
 #save-note-btn:hover,
 #save-pdf-btn:hover {
-  background-color: #386ba1;
+  background-color: #5a1228;
 }
 
 .saved-note {
@@ -890,7 +900,7 @@ footer {
 }
 
 .social-links a:hover {
-  color: #4b89dc;
+  color: #7a1f38;
 }
 
 /* Responsive Design */
@@ -958,7 +968,7 @@ footer {
 .game-reset-btn {
   margin-top: 20px;
   padding: 10px 20px;
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   color: #fff;
   border: none;
   border-radius: 5px;
@@ -967,7 +977,7 @@ footer {
 }
 .game-back-btn:hover,
 .game-reset-btn:hover {
-  background-color: #386ba1;
+  background-color: #5a1228;
 }
 
 /* Memory Game Styles */
@@ -980,7 +990,7 @@ footer {
 .memory-card {
   width: 100px;
   height: 100px;
-  background-color: #d63384;
+  background-color: #d4a83f;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -1006,7 +1016,7 @@ footer {
   border-radius: 8px;
 }
 .memory-card .back {
-  background-color: #d63384;
+  background-color: #d4a83f;
   color: #fff;
   font-size: 3rem;
 }
@@ -1028,7 +1038,7 @@ footer {
   border-radius: 10px;
 }
 .puzzle-cell {
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   color: #fff;
   display: flex;
   align-items: center;
@@ -1141,13 +1151,13 @@ footer {
 }
 
 .easy-box .front {
-  background-color: #4b89dc;
+  background-color: #7a1f38;
 }
 .medium-box .front {
-  background-color: #ffc107;
+  background-color: #e0b44c;
 }
 .hard-box .front {
-  background-color: #d63384;
+  background-color: #d4a83f;
 }
 
 #code-editor {
@@ -1188,7 +1198,7 @@ footer {
 }
 
 .option-button {
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   color: white;
   border: none;
   padding: 1rem 2rem;
@@ -1199,7 +1209,7 @@ footer {
 }
 
 .option-button:hover {
-  background-color: #386ba1;
+  background-color: #5a1228;
 }
 .notes-and-pyq-container {
   display: grid;
@@ -1283,12 +1293,12 @@ footer {
 
 .calendar-grid .header {
   font-weight: bold;
-  color: #4b89dc;
+  color: #7a1f38;
   white-space: nowrap;
 }
 
 .calendar-grid .today {
-  background-color: #4b89dc;
+  background-color: #7a1f38;
 }
 
 .calendar-grid .event-dot {
@@ -1298,14 +1308,14 @@ footer {
   transform: translateX(-50%);
   width: 8px;
   height: 8px;
-  background-color: #ffc107;
+  background-color: #e0b44c;
   border-radius: 50%;
 }
 
 .event-name {
   font-size: 0.7rem;
   margin-top: 5px;
-  color: #ffc107;
+  color: #e0b44c;
 }
 
 /* Container styling */
@@ -1340,7 +1350,7 @@ footer {
   border-radius: 5px;
 }
 
-/* 📱 MOBILE STYLING */
+/* Mobile styling */
 @media (max-width: 600px) {
   .calendar-grid {
     grid-template-columns: repeat(7, minmax(30px, 1fr));
@@ -1386,7 +1396,7 @@ footer {
 }
 #gpa-compare-inputs button {
   /*   padding: 0.5rem 1rem; */
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   color: #fff;
   border: none;
   border-radius: 5px;
@@ -1407,8 +1417,26 @@ footer {
   padding: 2rem;
   border-radius: 10px;
 }
+
+.profile-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1rem auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(122, 31, 56, 0.18), rgba(212, 168, 63, 0.18));
+  border: 1px solid rgba(224, 180, 76, 0.24);
+}
+
+.profile-icon i {
+  font-size: 1.6rem;
+  color: #e0b44c;
+}
+
 .profile-card h3 {
-  color: #4b89dc;
+  color: #7a1f38;
   font-size: 1.5rem;
 }
 .profile-card .social-links {
@@ -1418,6 +1446,18 @@ footer {
 .feedback-list-container {
   margin-top: 2rem;
 }
+
+.official-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.official-links-grid .submit-feedback-btn {
+  margin-top: 0;
+  text-decoration: none;
+}
+
 .feedback-item {
   background-color: #2a2a2a;
   padding: 1rem;
@@ -1426,7 +1466,7 @@ footer {
 }
 .feedback-item h4 {
   margin: 0 0 5px 0;
-  color: #4b89dc;
+  color: #7a1f38;
 }
 .feedback-item p {
   margin: 0;
@@ -1510,7 +1550,7 @@ footer {
 }
 
 .session-selector-button.active {
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   color: #fff;
 }
 
@@ -1531,7 +1571,7 @@ footer {
 
 .control-button {
   padding: 0.8rem 1.5rem;
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -1542,7 +1582,7 @@ footer {
 }
 
 .control-button:hover {
-  background-color: #386ba1;
+  background-color: #5a1228;
 }
 
 .control-button.hidden {
@@ -1625,16 +1665,16 @@ footer {
 
 .music-mode-button:hover {
   background-color: #3b4555; /* slightly lighter on hover */
-  color: #4b89dc; /* highlight blue text */
-  border-color: #4b89dc;
+  color: #7a1f38; /* highlight blue text */
+  border-color: #7a1f38;
   transform: translateY(-2px);
 }
 
 .music-mode-button.active {
-  background-color: #4b89dc; /* solid theme blue */
+  background-color: #7a1f38; /* solid theme blue */
   color: #fff;
-  border-color: #4b89dc;
-  box-shadow: 0 4px 10px rgba(75, 137, 220, 0.4); /* blue glow */
+  border-color: #7a1f38;
+  box-shadow: 0 4px 10px rgba(122, 31, 56, 0.36); /* blue glow */
 }
 
 /* Play / Pause Button */
@@ -1643,7 +1683,7 @@ footer {
   padding: 0.8rem 2.2rem;
   font-weight: 700;
   font-size: 1rem;
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   color: #fff;
   border: none;
   cursor: pointer;
@@ -1652,7 +1692,7 @@ footer {
 }
 
 .play-pause-button:hover {
-  background-color: #386ba1;
+  background-color: #5a1228;
   transform: translateY(-2px);
   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.6);
 }
@@ -1669,14 +1709,14 @@ footer {
   border-radius: 6px;
   font-weight: 600;
   color: #fff; /* text color */
-  background-color: #4b89dc; /* main button color */
+  background-color: #7a1f38; /* main button color */
   border: none;
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 #play-pause-btn:hover {
-  background-color: #386ba1;
+  background-color: #5a1228;
   transform: translateY(-2px);
 }
 
@@ -1686,7 +1726,7 @@ footer {
   padding: 0.7rem;
   border-radius: 6px;
   margin-bottom: 6px;
-  background-color: #4b89dc; /* match other buttons */
+  background-color: #7a1f38; /* match other buttons */
   color: #fff;
   border: none;
   text-align: left;
@@ -1696,11 +1736,11 @@ footer {
 }
 
 .music-track-button:hover {
-  background-color: #386ba1;
+  background-color: #5a1228;
 }
 /* Reduce the margin on the team member's name (h3) */
 .profile-card h3 {
-  /* Inherits color: #4b89dc and font-size: 1.5rem from existing styles */
+  /* Inherits color: #7a1f38 and font-size: 1.5rem from existing styles */
   margin-top: 0.2rem; /* Significantly reduced top margin */
   margin-bottom: 0.5rem; /* Ensure some space below the name, but you can adjust this too */
 }
@@ -1715,7 +1755,7 @@ footer {
 /* Academic Calendar Button */
 .academic-cal-btn {
   width: 100%;
-  background-color: #198754; /* Green color */
+  background-color: #7a1f38; /* Green color */
   color: #fff;
   border: none;
   padding: 1rem;
@@ -1731,9 +1771,9 @@ footer {
 }
 
 .academic-cal-btn:hover {
-  background-color: #146c43;
+  background-color: #5a1228;
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(25, 135, 84, 0.3);
+  box-shadow: 0 4px 8px rgba(122, 31, 56, 0.3);
 }
 /* --- Roadmap Section (Original Dark Theme + Slider) --- */
 
@@ -1745,7 +1785,7 @@ footer {
   padding: 1rem 0.5rem 2rem 0.5rem; /* Padding for hover effects */
   scroll-snap-type: x mandatory; /* Snaps cards nicely */
   scrollbar-width: thin;
-  scrollbar-color: #4b89dc #1e1e1e;
+  scrollbar-color: #7a1f38 #1e1e1e;
 }
 
 .roadmap-container::-webkit-scrollbar {
@@ -1757,7 +1797,7 @@ footer {
 }
 
 .roadmap-container::-webkit-scrollbar-thumb {
-  background-color: #4b89dc;
+  background-color: #7a1f38;
   border-radius: 4px;
 }
 
@@ -1787,14 +1827,14 @@ footer {
   left: 0;
   width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, #4b89dc, #d63384);
+  background: linear-gradient(90deg, #7a1f38, #d4a83f);
 }
 
 /* 4. Hover Effects */
 .roadmap-card:hover {
   transform: translateY(-5px);
-  border-color: #4b89dc;
-  box-shadow: 0 8px 20px rgba(75, 137, 220, 0.2);
+  border-color: #7a1f38;
+  box-shadow: 0 8px 20px rgba(122, 31, 56, 0.22);
 }
 
 /* 5. Icons and Text */
