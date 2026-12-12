@@ -1,4 +1,10 @@
-# GD Goenka Hub
+# CampusConnect — Student Resources & Productivity Hub
+
+Portfolio project · Maintained by [Deepanshu](https://github.com/deepanshu4764)
+
+## Problem and engineering approach
+
+Students often navigate disconnected academic resources, calculators and study tools. This responsive browser application brings them together using client-side state, resource navigation and PDF export. This is a student project; verify permission before redistributing course materials.
 
 GD Goenka Hub is a modern, responsive student resource platform adapted for **GD Goenka University**.
 It serves as a **centralized academic and productivity hub** that includes:
